@@ -1,0 +1,738 @@
+<USER_REQUEST>
+Build the first phase of a Document Control Management System for Yekatit 12 Hospital Medical College.
+
+Requirements:
+
+1. Create a React + Node.js + PostgreSQL project.
+
+2. Create a professional hospital-style interface with:
+
+* Login page
+* Dashboard page
+* Sidebar navigation
+
+3. Create user authentication with:
+
+* Username
+* Password
+* Login button
+* Logout button
+
+4. Create two user roles:
+
+* Admin
+* User
+
+5. After successful login:
+
+* Redirect to Dashboard
+* Show user's name and role
+
+6. Dashboard should display:
+
+* Total Documents = 0
+* Active Documents = 0
+* Documents Under Review = 0
+* Obsolete Documents = 0
+
+7. Create PostgreSQL database connection.
+
+8. Create users table with:
+
+* id
+* username
+* password
+* role
+* created_at
+
+9. Create one default admin account:
+   Username: admin
+   Password: admin123
+
+10. Create clean folder structure and explain every file created.
+
+When finished, tell me exactly how to run the application and test login.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:23:41-08:00.
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to Gemini 3.5 Flash (Medium). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>
+
+---
+
+<USER_REQUEST>
+Add a Document Registration module.
+
+Create a page called "Register Document".
+
+Fields:
+
+* Document Title
+* Document Type
+* Department
+* Version Number
+* Effective Date
+* Review Date
+* Location
+* Author
+* Approver
+* Description
+
+Add Save button.
+
+Store data in PostgreSQL.
+
+Create documents table.
+
+After saving, show success message and display the saved document in a table.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:25:39-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+documents table should be editable
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:28:22-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+allow to add more than one location
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:30:15-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+Update the Document Control System to use the official Yekatit 12 Hospital Medical College Document Numbering System.
+
+DOCUMENT NUMBER FORMAT
+
+Format:
+
+Y12HMC/[Distribution Site]/[Document Type]-[Location Clause].[Document Type Clause].[Serial Number]
+
+Example:
+
+Y12HMC/ASA/MSOP-1.5.001
+
+Where:
+
+Y12HMC = Yekatit 12 Hospital Medical College
+
+ASA = Distribution Site
+
+1 = Location Clause Number (Quality)
+
+5 = Document Type Clause Number (MSOP)
+
+001 = Sequential Serial Number
+
+The serial number must automatically increment for each unique combination of Location Clause and Document Type Clause.
+
+Examples:
+
+Y12HMC/ASA/MSOP-1.5.001
+Y12HMC/ASA/MSOP-1.5.002
+Y12HMC/ASA/MSOP-1.5.003
+
+Y12HMC/QD/PO-1.1.001
+Y12HMC/QD/PO-1.1.002
+
+Y12HMC/PHARM/TF-14.3.001
+Y12HMC/PHARM/TF-14.3.002
+
+DOCUMENT TYPES
+
+PO = Policies
+TSOP = Technical Standard Operating Procedures
+TF = Technical Forms
+MF = Managerial Forms
+MSOP = Managerial Standard Operating Procedures
+PR = Protocols
+HN = Hospital Manuals
+SM = Safety Manuals
+GL = Guidelines
+EMS = Emergency Medical Services
+OMS = Outpatient Medical Services
+IMS = Inpatient Medical Services
+MJA = Managerial Job Aids
+TJA = Technical Job Aids
+MCH = Managerial Charts
+TCH = Technical Charts
+HQM = Hospital Quality Manual
+JD = Job Description
+RB = Reference Books
+TM = Training Modules
+MCL = Managerial Checklists
+TCL = Technical Checklists
+MSDS = Material Safety Data Sheets
+STD = Standards
+TKI = Test Kit Inserts
+JL = Journals
+
+DOCUMENT TYPE CLAUSE NUMBERS
+
+PO = 1
+TSOP = 2
+TF = 3
+MF = 4
+MSOP = 5
+PR = 6
+HN = 7
+SM = 8
+GL = 9
+EMS = 10
+OMS = 11
+IMS = 12
+MJA = 13
+TJA = 14
+MCH = 15
+TCH = 16
+HQM = 17
+JD = 18
+RB = 19
+TM = 20
+MCL = 21
+TCL = 22
+MSDS = 23
+STD = 24
+TKI = 25
+JL = 26
+
+LOCATION CLAUSE NUMBERS
+
+Quality = 1
+Human Resource = 2
+Finance = 3
+Operating Room = 4
+ICU = 5
+Medical Wards = 6
+Surgical Wards = 7
+OBGYN = 8
+Pediatric = 9
+Administrative = 10
+Emergency = 11
+Academic = 12
+Supportive Services = 13
+Pharmacy = 14
+Laboratory = 15
+
+DISTRIBUTION SITES
+
+ASA = All Service Areas
+MSA = Multiple Service Areas
+OR = Operating Room
+AIP = All Inpatient
+AOP = All Outpatient
+ICU = Intensive Care Unit
+ER = Emergency Room
+PHARM = Pharmacy
+QD = Quality Department
+PSO = Patient Safety Office
+ASS = All Surgical Services
+AMS = All Medical Services
+APS = All Pediatric Services
+SD = Surgical Department
+MD = Medical Department
+PD = Pediatric Department
+OBGYN = Obstetrics and Gynecology
+LAB = Laboratory
+
+SYSTEM REQUIREMENTS
+
+1. User selects:
+
+   * Document Type
+   * Location
+   * Distribution Site
+
+2. System automatically generates:
+
+   * Document Number
+   * Clause Numbers
+   * Serial Number
+
+3. Serial Number format:
+   001
+   002
+   003
+   ...
+   999
+
+4. Store all numbering rules in database tables.
+
+5. Prevent duplicate document numbers.
+
+6. Show generated document number before saving.
+
+7. Allow administrators to update numbering rules from a settings page.
+
+Create database tables, backend logic, API endpoints, and frontend form integration.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:34:48-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+Create a Document List page.
+
+Display:
+
+* Document Number
+* Title
+* Type
+* Department
+* Version
+* Effective Date
+* Status
+
+Add search filters:
+
+* Document Number
+* Title
+* Department
+* Type
+* Status
+
+Allow sorting by date and document number.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:38:19-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+Add version control.
+
+When editing a document:
+
+* Preserve previous version
+* Create new version
+* Store revision history
+
+Track:
+
+* Version Number
+* Date Changed
+* User
+* Reason for Change
+
+Add a Version History page.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:39:14-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+Add copy control.
+
+For each document track:
+
+* Copy Number
+* Holder Name
+* Department
+* Location
+* Issue Date
+* Return Date
+
+Allow printing a controlled copy register.
+
+Create a Copy Distribution page.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:39:44-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+Create reports module.
+
+Reports:
+
+* Master Document List
+* Active Documents
+* Obsolete Documents
+* Documents Due for Review
+
+Allow export to:
+
+* Excel
+* PDF
+
+Add report filters by department and document type.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:40:55-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+Add the official Yekatit 12 Hospital Medical College logo throughout the Document Control System.
+
+Requirements:
+
+1. Login Page
+
+* Display the hospital logo at the top center.
+* Show the text:
+  "Yekatit 12 Hospital Medical College"
+  "Document Control Management System"
+* Use a professional hospital-style layout.
+
+2. Dashboard
+
+* Display the logo in the top navigation bar.
+* Display the hospital name beside the logo.
+
+3. Sidebar
+
+* Show a small version of the logo at the top of the sidebar.
+
+4. Reports
+
+* Add the hospital logo to:
+
+  * Master Document List
+  * Document Distribution List
+  * Document Review Report
+  * PDF exports
+  * Printed reports
+
+5. Settings Page
+
+* Allow the administrator to upload and replace the logo without changing code.
+
+6. Technical Requirements
+
+* Store the logo in the application assets folder.
+* Support PNG, JPG, and SVG formats.
+* Automatically resize the logo while maintaining aspect ratio.
+* Display a placeholder logo if no logo is uploaded.
+
+7. Branding
+
+* Use the hospital logo as the primary branding element throughout the application.
+* Ensure the interface remains professional and suitable for accreditation and quality management purposes.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:41:30-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+proceed implementing
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T19:46:40-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+continue now
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T20:04:53-08:00.
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from Gemini 3.5 Flash (Medium) to Claude Sonnet 4.6 (Thinking). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>
+
+---
+
+<USER_REQUEST>
+Continue
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T20:12:38-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+please continue 
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T20:43:16-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+it is not working
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T21:46:41-08:00.
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from Claude Sonnet 4.6 (Thinking) to Gemini 3.1 Pro (Low). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>
+
+---
+
+<USER_REQUEST>
+add users access and feature to upload the pdf or word form of the document
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T22:08:52-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+implement
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T22:09:59-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+can i access it on other devices
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T22:36:17-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+can you make it work on diferent network
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T22:47:25-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+Deploy this application and provide a public URL that can be accessed from any device.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T23:00:38-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+implement on neon.tech
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T23:12:19-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+postgresql://neondb_owner:npg_y6HEBqkI8CFL@ep-small-salad-at5sxa5m.c-9.us-east-1.aws.neon.tech/neondb?sslmode=require
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T23:26:37-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+can you add a feature to uplode the pdf or word document on document registry
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T23:36:03-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+yes upgrade it
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T23:40:24-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+the document numbering system is not workig
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T23:44:18-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+i want you to go back to the  drop dows that i gave you when we begin
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T23:48:53-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+IT IS SAYING invalid input syntax for type json WHAT IS WRONG
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T23:59:34-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+you have erased the drop down under departments
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T00:06:04-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+please give me an ip address
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T10:24:55-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+not working
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T10:28:55-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+still not working
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T10:34:25-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+still it is not working
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T12:19:57-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+is it the second option free?
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T12:28:19-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+is it free forevere or is it free trial?
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T12:29:12-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+okay make it the second option
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T12:30:05-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+its more than 4.5 so make it option one
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T12:32:27-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+admin123
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T12:34:25-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+password:firaols/iphone
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T12:42:50-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+the link you gave me is not working
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T12:49:09-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+Continue
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-14T12:51:44-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+Continue
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-15T11:19:31-08:00.
+</ADDITIONAL_METADATA>
+
+---
+
+<USER_REQUEST>
+not working
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-15T11:28:12-08:00.
+</ADDITIONAL_METADATA>

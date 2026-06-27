@@ -1,0 +1,107 @@
+.settings-container { padding: 32px; max-width: 1100px; margin: 0 auto; font-family: 'Inter', sans-serif; }
+
+.page-header { margin-bottom: 28px; }
+.page-title { font-family: 'Outfit', sans-serif; font-size: 1.7rem; font-weight: 700; color: #0f172a; margin: 0 0 5px 0; }
+.page-subtitle { font-size: 0.9rem; color: #64748b; margin: 0; }
+
+.settings-alert { border-radius: 10px; padding: 13px 18px; margin-bottom: 20px; font-size: 0.88rem; font-weight: 500; }
+.settings-alert-error { background: #fff1f2; border: 1px solid #fecdd3; color: #be123c; }
+.settings-alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
+
+.settings-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px 32px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.section-heading { font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0 0 24px 0; }
+
+/* Branding */
+.branding-panel { display: flex; gap: 40px; align-items: flex-start; }
+.branding-current, .branding-upload { display: flex; flex-direction: column; gap: 14px; }
+.branding-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; }
+.branding-logo-preview { padding: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.upload-area { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.logo-preview-box { width: 80px; height: 80px; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+.logo-preview-img { width: 100%; height: 100%; object-fit: contain; }
+.file-input { display: none; }
+.file-label {
+  display: flex; align-items: center; gap: 8px;
+  background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 9px;
+  color: #475569; padding: 9px 16px; cursor: pointer;
+  font-size: 0.88rem; font-weight: 500; transition: all 0.2s;
+}
+.file-label:hover { border-color: #0d6efd; color: #0d6efd; }
+
+.save-logo-btn {
+  background: linear-gradient(135deg, #0d6efd, #0a58ca); color: white;
+  border: none; border-radius: 9px; padding: 10px 20px;
+  font-family: inherit; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; gap: 8px;
+  transition: all 0.25s ease;
+}
+.save-logo-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,110,253,0.3); }
+.save-logo-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* Settings Tabs */
+.settings-tabs { display: flex; gap: 6px; margin-bottom: 24px; }
+.settings-tab {
+  padding: 10px 20px; background: #f8fafc; border: 1.5px solid #e2e8f0;
+  border-radius: 9px; color: #475569; font-family: inherit;
+  font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.settings-tab:hover { border-color: #0d6efd; color: #0d6efd; }
+.settings-tab.active { background: #eff6ff; border-color: #0d6efd; color: #0d6efd; }
+
+.settings-loading { display: flex; gap: 12px; align-items: center; color: #94a3b8; padding: 32px 0; }
+.loading-spinner { width: 28px; height: 28px; border: 3px solid #e2e8f0; border-top-color: #0d6efd; border-radius: 50%; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Add Rule Form */
+.add-rule-form { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 20px; flex-wrap: wrap; }
+.rule-input {
+  padding: 10px 14px; border: 1.5px solid #e2e8f0; border-radius: 9px;
+  font-family: inherit; font-size: 0.9rem; color: #0f172a; background: #f8fafc;
+  outline: none; transition: all 0.2s ease; min-width: 150px; box-sizing: border-box;
+}
+.rule-input:focus { border-color: #0d6efd; background: #fff; box-shadow: 0 0 0 3px rgba(13,110,253,0.1); }
+.rule-input-sm { min-width: 90px; max-width: 100px; }
+.add-rule-btn {
+  background: #0d6efd; color: white; border: none; border-radius: 9px;
+  padding: 10px 18px; font-family: inherit; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap; transition: background 0.2s;
+}
+.add-rule-btn:hover { background: #0b63e5; }
+
+/* Rules Table */
+.rules-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.rules-table thead tr { background: #f8fafc; border-bottom: 2px solid #e2e8f0; }
+.rules-table th { padding: 11px 16px; text-align: left; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; }
+.rules-table td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+.rules-table tbody tr:last-child td { border-bottom: none; }
+.rules-table tbody tr:hover td { background: #f8fafc; }
+
+.code-tag { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; color: #0f172a; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; font-family: monospace; }
+.clause-num { font-weight: 700; color: #0f172a; }
+
+.rule-edit-input {
+  padding: 8px 10px; border: 1.5px solid #0d6efd; border-radius: 7px;
+  font-family: inherit; font-size: 0.88rem; color: #0f172a;
+  background: #fff; outline: none; width: 100%; box-sizing: border-box;
+}
+
+.edit-rule-btn, .save-rule-btn, .delete-rule-btn, .cancel-rule-btn {
+  padding: 5px 12px; border-radius: 7px; font-family: inherit;
+  font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  margin-right: 4px; border: 1.5px solid;
+}
+.edit-rule-btn { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.edit-rule-btn:hover { background: #dbeafe; }
+.save-rule-btn { background: #f0fdf4; border-color: #86efac; color: #15803d; }
+.save-rule-btn:hover { background: #dcfce7; }
+.delete-rule-btn { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+.delete-rule-btn:hover { background: #ffe4e6; }
+.cancel-rule-btn { background: #f8fafc; border-color: #e2e8f0; color: #64748b; }
+.cancel-rule-btn:hover { border-color: #94a3b8; }
+
+.btn-spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+
+@media (max-width: 768px) {
+  .settings-container { padding: 16px; }
+  .branding-panel { flex-direction: column; }
+}
